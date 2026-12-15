@@ -11,8 +11,6 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, ConfigDict
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError, ServerSelectionTimeoutError, DuplicateKeyError
-from sympy import limit
-from tomlkit import item
 
 Mongo_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
 DB_NAME = os.getenv("DB_NAME", "project_3")
@@ -73,7 +71,7 @@ def health():
     #return {"status": "ok"}
     return {"status": "ok", "timestamp": datetime.now(timezone.utc).isoformat()}
 
-@app.post("/items")
+@app.post("/items", status_code=201)
 def create_item(item: ItemIn):
     doc = clean(item.model_dump())
     doc["created_at"] = datetime.now(timezone.utc)
